@@ -32,12 +32,23 @@ The svMultiPhysics program can be obtained by
 <ul style="list-style-type:disc;">
 <li> Downloading an installer from <a href="https://simtk.org/frs/?group_id=188"> SimTK SimVascular Downloads </a> </li>
 <li> Building from source downloaded from <a href="https://github.com/SimVascular/svMultiPhysics?tab=readme-ov-file"> svMultiPhysics </a> GitHub repository </li>
+<li> Pulling a <a href="#run_docker_images">versioned Docker image</a> </li>
 </ul>
 
 <div style="background-color: #F0F0F0; padding: 10px; border: 1px solid #e6e600; border-left: 6px solid #e6e600">
 The svMultiPhysics program requires several software packages to run. 
 See the <a href=""> svMultiPhysics </a> GitHub repository for more information about software dependencies. 
 </div>
+
+<h3 id="run_docker_images">Docker images</h3>
+
+The <a href="https://hub.docker.com/r/simvascular/svmultiphysics/tags">svMultiPhysics Docker Hub repository</a> publishes versioned Linux AMD64 images. With Docker running, pull the Default build of svMultiPhysics 1.0.0.3:
+
+```bash
+docker pull simvascular/svmultiphysics:1.0.0.3-default
+```
+
+Use `simvascular/svmultiphysics:1.0.0.3-trilinos` if your setup requires the Trilinos build. Record the complete tag with your simulation so others can select the same release and build configuration. See the [svMultiPhysics release notes](https://github.com/SimVascular/svMultiPhysics/releases/tag/v1.0.0.3) for version details.
 
 <!-- =================================================================== -->
 <!-- ========================== Finite Element Mesh ==================== -->
