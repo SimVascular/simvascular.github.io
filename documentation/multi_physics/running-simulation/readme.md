@@ -626,23 +626,27 @@ The <i>N</i>-<i>i</i> column shows the current time step <i>N</i> and the nonlin
 The <i>T</i> column shows the cpu time in seconds counted since the start of the analysis.
 
 <h4> <i>dB</i> </h4>
-The <i>dB</i> column shows the logarithm of the residual change. A large negative value means that
-the size of the residual is rapidly decreasing. 
+The first <i>dB</i> column shows the residual change relative to the first nonlinear
+iteration of the current time step. A negative value means the residual is smaller
+than it was at that first iteration.
 <pre>
-  norm_ratio = <i>Initial linear system norm</i> / <i>Initial nonlinear norm</i> / <i>First nonlinear iteration norm</i> 
-  dB = (20.0 * log10(norm_ratio))
+  dB = 20 * log10(Ri/R1)
 </pre>
 
 <h4> <i>Ri/R1</i> </h4>
-The <i>Ri/R1</i> column shows the ratio of linear and nonlinear norms.
+For each equation, <i>Ri</i> is the residual norm before the linear solve at the
+current nonlinear iteration, and <i>R1</i> is that norm at the first nonlinear
+iteration of the current time step. This column starts at 1 for each time step.
 <pre>
-Ri/R1 = (<i>Initial linear system norm</i> / <i>Initial nonlinear norm</i>) / <i>(First nonlinear iteration norm</i>
+Ri/R1 = (Ri/R0 at the current iteration) / (Ri/R0 at the first iteration of this time step)
 </pre>
 
 <h4> <i>Ri/R0</i> </h4>
-The <i>Ri/R0</i> column shows the ratio of linear and nonlinear norms.
+The <i>Ri/R0</i> column uses the equation's stored initial nonlinear residual norm
+<i>R0</i> as its baseline. It can start above or below 1 on later time steps because
+the baseline does not reset at the start of each time step.
 <pre>
-Ri/R0 = <i>Initial linear system norm</i> / <i>Initial nonlinear norm</i> 
+Ri/R0 = <i>Residual norm before the current linear solve</i> / <i>Stored initial nonlinear residual norm</i>
 </pre>
 
 <h4> <i>R/Ri</i> </h4>
